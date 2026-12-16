@@ -22,7 +22,7 @@ print_help() {
     cat <<'EOF'
 sysinfo.sh - Linux 系统信息采集脚本
 用法:
-  bash <(curl -fsSL https://raw.githubusercontent.com/whgx/sysinfo/main/sysinfo.sh)
+  bash <(curl -fsSL https://raw.githubusercontent.com/whgx/ops-tools/main/sysinfo.sh)
   ./sysinfo.sh                人读报告（终端着色，管道输出自动去色）
   ./sysinfo.sh --json         机器可读 JSON 输出
   ./sysinfo.sh --no-color     强制禁用颜色
