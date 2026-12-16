@@ -1,12 +1,44 @@
 #!/usr/bin/env bash
-# sysinfo 一键安装: curl -fsSL https://raw.githubusercontent.com/whgx/ops-tools/main/install.sh | bash
+#
+# ops-tools 一键安装器: curl -fsSL https://raw.githubusercontent.com/whgx/ops-tools/main/install.sh | bash
+# 默认安装全部工具; 指定安装: ... | bash -s -- sysinfo port-check
+#
 set -e
-INSTALL_DIR="${HOME}/.local/bin"
+
+REPO_RAW="https://raw.githubusercontent.com/whgx/ops-tools/main"
+INSTALL_DIR="${OPS_TOOLS_DIR:-$HOME/.local/bin}"
+
+TOOLS="sysinfo port-check log-clean svc-status net-diag file-find backup"
+
+WANTED="${*:-$TOOLS}"
+
 mkdir -p "$INSTALL_DIR"
-curl -fsSL "https://raw.githubusercontent.com/whgx/ops-tools/main/sysinfo.sh" -o "$INSTALL_DIR/sysinfo"
-chmod +x "$INSTALL_DIR/sysinfo"
+
+echo "== ops-tools 安装器 =="
+for tool in $WANTED; do
+    case " $TOOLS " in
+        *" $tool "*)
+            if curl -fsSL "$REPO_RAW/${tool}.sh" -o "$INSTALL_DIR/$tool"; then
+                chmod +x "$INSTALL_DIR/$tool"
+                echo "  [OK] $tool -> $INSTALL_DIR/$tool"
+            else
+                echo "  [FAIL] $tool 下载失败" >&2
+            fi
+            ;;
+        *)
+            echo "  [SKIP] 未知工具: $tool (可用: $TOOLS)"
+            ;;
+    esac
+done
+
 case ":$PATH:" in
     *":$INSTALL_DIR:"*) ;;
-    *) echo "提示: $INSTALL_DIR 不在 PATH 中, 可在 ~/.zshrc 或 ~/.bashrc 添加: export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
+    *)
+        echo
+        echo "提示: $INSTALL_DIR 不在 PATH 中, 请在 ~/.zshrc 或 ~/.bashrc 添加:"
+        echo "  export PATH=\"\$HOME/.local/bin:\$PATH\""
+        ;;
 esac
-echo "已安装: $INSTALL_DIR/sysinfo  ->  任意目录直接运行: sysinfo"
+
+echo
+echo "完成。试用: sysinfo / port-check / net-diag ..."
