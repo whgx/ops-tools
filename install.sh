@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# sysinfo 一键安装: curl -fsSL https://raw.githubusercontent.com/whgx/sysinfo/main/install.sh | bash
+# sysinfo 一键安装: curl -fsSL https://raw.githubusercontent.com/whgx/ops-tools/main/install.sh | bash
 set -e
 INSTALL_DIR="${HOME}/.local/bin"
 mkdir -p "$INSTALL_DIR"
-curl -fsSL "https://raw.githubusercontent.com/whgx/sysinfo/main/sysinfo.sh" -o "$INSTALL_DIR/sysinfo"
+curl -fsSL "https://raw.githubusercontent.com/whgx/ops-tools/main/sysinfo.sh" -o "$INSTALL_DIR/sysinfo"
 chmod +x "$INSTALL_DIR/sysinfo"
 case ":$PATH:" in
     *":$INSTALL_DIR:"*) ;;
