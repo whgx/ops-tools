@@ -8,7 +8,7 @@ set -e
 REPO_RAW="https://raw.githubusercontent.com/whgx/ops-tools/main"
 INSTALL_DIR="${OPS_TOOLS_DIR:-$HOME/.local/bin}"
 
-TOOLS="sysinfo port-check log-clean svc-status net-diag file-find backup"
+TOOLS="sysinfo port-check log-clean svc-status net-diag file-find backup disk-usage"
 
 WANTED="${*:-$TOOLS}"
 
