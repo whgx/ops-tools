@@ -31,6 +31,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/whgx/ops-tools/main/<脚本�
 | `svc-status` | 服务状态一览（systemd/OpenRC/sysvinit 自动识别） | `svc-status -f` |
 | `log-clean` | 日志清理（默认 dry-run，走废纸篓） | `log-clean /var/log --days 30 --apply` |
 | `file-find` | 大文件/最近改动扫描（只读） | `file-find /data --size 100M` |
+| `disk-usage` | 磁盘占用分析（目录聚合+条形图） | `disk-usage /var -d 2 -t 100M` |
 | `backup` | 目录打包备份 + 保留策略轮转 | `backup /etc/nginx /backup --keep 10` |
 
 ## 各工具用法
@@ -93,6 +94,18 @@ file-find /data --mtime 1         # 最近 1 天改动的文件
 
 只读扫描，不修改任何文件。
 
+### disk-usage — 磁盘占用分析
+
+```bash
+disk-usage                    # 当前目录一级子目录占用排序
+disk-usage /var               # 指定目录
+disk-usage /var -d 2          # 展开两级
+disk-usage /var -t 100M       # 只看大于 100MB 的条目
+disk-usage --df               # 各挂载点整体使用一览（条形图，>=90% 标红）
+```
+
+目录聚合输出大小 + 百分比条形图，快速定位吃空间的大文件夹。只读扫描。
+
 ### backup — 目录备份
 
 ```bash
@@ -112,6 +125,7 @@ ops-tools/
 ├── svc-status.sh   # 服务状态
 ├── log-clean.sh    # 日志清理
 ├── file-find.sh    # 文件扫描
+├── disk-usage.sh   # 磁盘占用分析
 ├── backup.sh       # 目录备份
 ├── install.sh      # 多工具安装器
 └── README.md
